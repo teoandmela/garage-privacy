@@ -1,0 +1,72 @@
+/* Carta d'identità di Varkan (Theme.swift): notte, avorio e ottone, titoli con grazie, angoli vivi. */
+:root{color-scheme:dark;--fondo:#0B0B0F;--riquadro:#15151D;--linea:#2A2A36;--testo:#ECE9F1;--testo2:#A9A5B6;
+--avorio:#F0E3C4;--ottone:#C9A56F;--ferro:#292624;
+--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+--titoli:Baskerville,"Baskerville Old Face","Libre Baskerville",Georgia,"Times New Roman",serif;
+--stretto:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",var(--font)}
+/* Baskerville non ha cirillico, devanagari né alfabeti asiatici: lì caratteri di sistema, come nel gioco. */
+html:lang(ru){--titoli:Georgia,"Times New Roman",serif}
+html:lang(hi){--font:"Kohinoor Devanagari","Noto Sans Devanagari","Nirmala UI",sans-serif;--titoli:var(--font);--stretto:var(--font)}
+html:lang(ja){--font:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
+--titoli:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;--stretto:var(--font)}
+html:lang(ko){--font:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;--titoli:var(--font);--stretto:var(--font)}
+html:lang(zh-Hans){--font:"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;--titoli:var(--font);--stretto:var(--font)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--fondo)}
+body{margin:0;min-height:100vh;color:var(--testo);font:400 17px/1.65 var(--font);
+background:radial-gradient(520px 340px at 50% 0,rgba(176,107,255,.14),transparent) no-repeat var(--fondo)}
+a{color:var(--ottone);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--avorio);outline-offset:3px}
+.testa,main,.piede{max-width:720px;margin:0 auto;padding-left:16px;padding-right:16px}
+.testa{padding-top:18px}
+.marca{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:12px;color:var(--avorio);text-decoration:none}
+.logo img{width:44px;height:44px;border-radius:10px;display:block;border:1px solid var(--linea)}
+.logo span{font:600 30px/1 Baskerville,"Baskerville Old Face",Georgia,serif}
+.schede{display:flex;gap:6px}
+.schede a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--linea);border-radius:3px;
+background:var(--riquadro);color:var(--testo);text-decoration:none;font:600 17px/1 var(--stretto);white-space:nowrap}
+.schede a[aria-current]{border-color:var(--ottone);color:var(--avorio);box-shadow:inset 0 -2px 0 var(--ottone)}
+@media (max-width:359px){.schede a{padding:0 11px;font-size:16px}}
+.lingue{margin:18px 0 0}
+.etichetta{display:flex;align-items:center;gap:6px;margin:0 0 8px;color:var(--testo2);font-size:15px;font-weight:600}
+.lingue ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px}
+.lingue a{display:flex;align-items:center;justify-content:center;min-height:42px;padding:2px 6px;border:1px solid var(--linea);
+border-radius:3px;background:var(--riquadro);color:var(--testo);text-decoration:none;font-size:15px;white-space:nowrap;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.lingue a[aria-current]{border-color:var(--ottone);color:var(--avorio);font-weight:700;background:var(--ferro)}
+main{padding-top:6px;padding-bottom:28px}
+h1{font:600 clamp(2.3rem,11vw,3.3rem)/1.08 var(--titoli);color:var(--avorio);margin:34px 0 10px;overflow-wrap:break-word}
+html:lang(hi) h1,html:lang(ja) h1,html:lang(ko) h1,html:lang(zh-Hans) h1{font-size:clamp(1.9rem,8vw,2.6rem);line-height:1.3}
+h2{font:600 1.45rem/1.25 var(--titoli);color:var(--avorio);margin:40px 0 10px;padding-top:14px;position:relative}
+h2::before{content:"";position:absolute;left:0;top:0;width:36px;height:2px;background:var(--ottone)}
+h3{font:600 1.2rem/1.3 var(--titoli);color:var(--avorio);margin:0 0 8px}
+p{margin:0 0 12px;overflow-wrap:break-word}
+.data{color:var(--testo2);font-size:15px}
+.lead{font-size:1.14em;line-height:1.55}
+b.ui{font-weight:600;color:var(--avorio);background:var(--riquadro);border:1px solid var(--linea);border-radius:3px;padding:1px 5px;
+-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.nw{white-space:nowrap}
+.scheda,.breve{background:var(--riquadro);border:1px solid var(--linea);border-radius:3px;padding:18px 16px;margin:26px 0}
+.scheda h2,.breve h2{margin-top:0}
+.scheda b.ui,.breve b.ui{background:var(--fondo)}
+.punti{list-style:none;margin:0 0 12px;padding:0}
+.punti li{position:relative;padding-left:22px;margin:8px 0}
+.punti li::before{content:"";position:absolute;left:2px;top:.72em;width:8px;height:2px;background:var(--ottone)}
+.passi{list-style:none;margin:4px 0 14px;padding:0;counter-reset:passo}
+.passi li{position:relative;counter-increment:passo;padding:3px 0 3px 42px;margin:10px 0;min-height:30px}
+.passi li::before{content:counter(passo);position:absolute;left:0;top:1px;width:30px;height:30px;display:flex;align-items:center;
+justify-content:center;border:1px solid var(--ottone);border-radius:3px;color:var(--avorio);
+font:600 17px/1 Georgia,"Times New Roman",serif}
+.pulsante{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:3px;
+background:var(--avorio);color:#14110C;font:700 19px/1.1 var(--stretto);text-decoration:none}
+.indirizzo{margin-top:12px;color:var(--testo2);overflow-wrap:anywhere}
+.chi{overflow-wrap:anywhere}
+.cosa{font-weight:600;margin-top:16px}
+.scheda>:last-child,.breve>:last-child{margin-bottom:0}
+.domanda{border-top:1px solid var(--linea);padding:20px 0 8px}
+.piede{padding-top:18px;padding-bottom:44px;border-top:1px solid var(--linea);color:var(--testo2);font-size:15px}
+.piede p{margin:0 0 6px;overflow-wrap:anywhere}
+/* A capo giusto: coreano tra le parole, giapponese senza ー o piccoli kana a inizio riga. */
+[lang=ko]{word-break:keep-all}[lang=ja]{line-break:strict}
+html:lang(ja) h1,html:lang(ja) h2,html:lang(ja) h3,html:lang(zh-Hans) h1,html:lang(zh-Hans) h2,html:lang(zh-Hans) h3{word-break:keep-all;overflow-wrap:anywhere}
