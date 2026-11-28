@@ -1,0 +1,97 @@
+/* Carta d'identità di Brakto: blu notte e arancio-segnale (la fascia sul braccio dell'icona), angoli tondi
+   e bordo arancione come i pulsanti del gioco, titoli stretti e pesanti come il marchio. Chiaro = neve, scuro = notte. */
+:root{color-scheme:light dark;--fondo:#F2F4F9;--riquadro:#FFFFFF;--linea:#C9D1E2;--testo:#121A2E;--testo2:#465270;
+--titolo:#0E1730;--arancio:#D9682A;--accento:#9C3B07;--pieno:#F08A4B;--su-pieno:#1A1206;--tasto:#E9EDF6;
+--font:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+--titoli:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",var(--font)}
+@media (prefers-color-scheme:dark){:root{--fondo:#0D1424;--riquadro:#17213A;--linea:#2D3C61;--testo:#EEF1F8;--testo2:#AAB5CE;
+--titolo:#FFF6E4;--arancio:#FF9559;--accento:#FFA878;--pieno:#FF9559;--su-pieno:#17100A;--tasto:#0D1424}}
+/* I caratteri stretti non hanno devanagari né alfabeti asiatici: lì quelli di sistema, come nel gioco. */
+html:lang(hi){--font:"Kohinoor Devanagari","Noto Sans Devanagari","Nirmala UI",sans-serif;--titoli:var(--font)}
+html:lang(ja){--font:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;--titoli:var(--font)}
+html:lang(ko){--font:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;--titoli:var(--font)}
+html:lang(zh-Hans){--font:"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;--titoli:var(--font)}
+html:lang(zh-Hant){--font:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;--titoli:var(--font)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--fondo)}
+body{margin:0;min-height:100vh;color:var(--testo);background:var(--fondo);font:400 17px/1.65 var(--font);
+border-top:8px solid var(--arancio)}
+img{max-width:100%;height:auto}
+a{color:var(--accento);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--arancio);outline-offset:3px;border-radius:6px}
+.testa,main,.piede{max-width:720px;margin:0 auto;padding-left:16px;padding-right:16px}
+.testa{padding-top:18px}
+.marca{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px}
+.logo{display:flex;align-items:center;gap:12px;color:var(--titolo);text-decoration:none}
+.logo img{width:48px;height:48px;border-radius:12px;display:block}
+.logo span{font:800 34px/1 "Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif;text-transform:uppercase}
+.schede{display:flex;gap:8px}
+.schede a{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;border:1.5px solid var(--arancio);border-radius:14px;
+background:var(--riquadro);color:var(--testo);text-decoration:none;font-weight:650;font-size:16px;line-height:1.15;white-space:nowrap}
+.schede a[aria-current]{background:var(--pieno);border-color:var(--pieno);color:var(--su-pieno);font-weight:750}
+@media (max-width:379px){.schede{gap:6px;flex-wrap:wrap}.schede a{padding:0 9px;font-size:14px}}
+.lingue{margin:18px 0 0}
+.etichetta{display:flex;align-items:center;gap:6px;margin:0 0 8px;color:var(--testo2);font-size:15px;font-weight:650}
+.lingue ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:6px}
+.lingue a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:2px 8px;border:1.5px solid var(--linea);
+border-radius:12px;background:var(--riquadro);color:var(--testo);text-decoration:none;font-size:15px;line-height:1.2;white-space:nowrap;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.lingue a[aria-current]{background:var(--pieno);border-color:var(--pieno);color:var(--su-pieno);font-weight:700}
+main{padding-top:4px;padding-bottom:28px}
+h1{font:800 clamp(2.5rem,12vw,3.6rem)/1.02 var(--titoli);color:var(--titolo);margin:34px 0 12px;overflow-wrap:break-word;
+text-transform:uppercase}
+html:lang(hi) h1,html:lang(ja) h1,html:lang(ko) h1,html:lang(zh) h1{font-size:clamp(1.9rem,8vw,2.6rem);line-height:1.3;
+text-transform:none;font-weight:700}
+h2{font:750 1.4rem/1.25 var(--font);color:var(--titolo);margin:40px 0 10px;padding-left:14px;border-left:5px solid var(--arancio)}
+h3{font:700 1.15rem/1.3 var(--font);color:var(--titolo);margin:0 0 8px}
+p{margin:0 0 12px;overflow-wrap:break-word}
+.data{color:var(--testo2);font-size:15px}
+.lead{font-size:1.14em;line-height:1.55}
+b.ui{font-weight:650;color:var(--titolo);background:var(--riquadro);border:1px solid var(--linea);border-radius:8px;padding:1px 7px;
+display:inline-block;max-width:100%;line-height:1.35}
+/* Riquadro intero (inline-block): un riquadro spezzato su due righe sporgeva di qualche punto dal testo. */
+.nw{white-space:nowrap}
+.scheda,.breve{background:var(--riquadro);border:1.5px solid var(--linea);border-radius:18px;padding:20px 18px;margin:26px 0}
+.breve{border-color:var(--arancio)}
+.scheda h2,.breve h2{margin-top:0}
+.scheda b.ui,.breve b.ui{background:var(--fondo)}
+.punti{list-style:none;margin:0 0 12px;padding:0}
+.punti li{position:relative;padding-left:24px;margin:8px 0}
+.punti li::before{content:"";position:absolute;left:2px;top:.62em;width:10px;height:5px;border-radius:2px;background:var(--arancio)}
+.guida{display:block;margin-top:2px}
+.passi{list-style:none;margin:4px 0 14px;padding:0;counter-reset:passo}
+.passi li{position:relative;counter-increment:passo;padding:3px 0 3px 44px;margin:10px 0;min-height:32px}
+.passi li::before{content:counter(passo);position:absolute;left:0;top:1px;width:32px;height:32px;display:flex;align-items:center;
+justify-content:center;border-radius:50%;background:var(--pieno);color:var(--su-pieno);
+font:800 17px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.tasti,.idiomi{list-style:none;margin:4px 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.tasti li,.idiomi li{max-width:100%;padding:5px 10px;border:1px solid var(--linea);border-radius:10px;background:var(--riquadro);
+font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.tasti li{background:var(--tasto);border-bottom-width:3px}
+.idiomi li{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.pulsante{display:inline-flex;align-items:center;justify-content:center;min-height:54px;max-width:100%;padding:6px 26px;border-radius:14px;
+background:var(--pieno);color:var(--su-pieno);font-weight:750;font-size:18px;line-height:1.15;text-decoration:none;text-align:center}
+.indirizzo{margin-top:12px;color:var(--testo2);overflow-wrap:anywhere}
+.chi{overflow-wrap:anywhere}
+.cosa{margin-top:16px}
+.scheda>:last-child,.breve>:last-child{margin-bottom:0}
+.domanda{border-top:1.5px solid var(--linea);padding:20px 0 8px}
+.domanda>:last-child{margin-bottom:12px}
+.faq+.data{margin-top:8px}
+.piede{padding-top:18px;padding-bottom:44px;border-top:1.5px solid var(--linea);color:var(--testo2);font-size:15px}
+.piede p{margin:0 0 6px;overflow-wrap:anywhere}
+/* Schermi grandi: marchio, schede e lingue in una colonna a sinistra che resta ferma; il testo a destra. */
+@media (min-width:1000px){
+body:not(.scelta){display:grid;grid-template-columns:300px minmax(0,720px);column-gap:64px;justify-content:center;align-content:start}
+body:not(.scelta) .testa{grid-column:1;grid-row:1/span 2;align-self:start;position:sticky;top:0;width:100%;margin:0;padding:34px 0 24px}
+body:not(.scelta) main{grid-column:2;width:100%;margin:0;padding:0 0 28px}
+body:not(.scelta) .piede{grid-column:2;width:100%;margin:0;padding-left:0;padding-right:0}
+body:not(.scelta) .marca{flex-direction:column;align-items:flex-start;gap:22px}
+body:not(.scelta) .schede{flex-direction:column;align-self:stretch}
+body:not(.scelta) .schede a{justify-content:flex-start;white-space:normal}
+body:not(.scelta) .lingue ul{grid-template-columns:1fr 1fr}
+body:not(.scelta) h1{margin-top:38px}
+}
+/* A capo giusto: coreano tra le parole, giapponese senza ー o piccoli kana a inizio riga. */
+[lang=ko]{word-break:keep-all}[lang=ja]{line-break:strict}
+html:lang(ja) h1,html:lang(ja) h2,html:lang(ja) h3,html:lang(zh) h1,html:lang(zh) h2,html:lang(zh) h3{word-break:keep-all;overflow-wrap:anywhere}
